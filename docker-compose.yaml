@@ -1,0 +1,44 @@
+﻿services:
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: minio_hotel
+    hostname: minio-hotel
+    networks:
+      default:
+        aliases:
+          - minio-hotel
+          - hotelbooking-datalake.minio-hotel
+    ports:
+      - "9010:9000"
+      - "9011:9001"
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+
+  dremio:
+    image: dremio/dremio-oss:latest
+    container_name: dremio
+    ports:
+      - "9047:9047"
+      - "31010:31010"
+      - "45678:45678"
+    volumes:
+      - dremio_data:/opt/dremio/data
+
+  nifi:
+    image: apache/nifi:latest
+    container_name: nifi
+    ports:
+      - "8443:8443"
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: admin
+      SINGLE_USER_CREDENTIALS_PASSWORD: password123456
+    volumes:
+      - ./nifi-input:/opt/nifi/nifi-current/input
+
+volumes:
+  minio_data:
+  dremio_data:

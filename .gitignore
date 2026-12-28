@@ -1,0 +1,4 @@
+﻿nifi-input/
+*.csv
+*.parquet
+.DS_Store

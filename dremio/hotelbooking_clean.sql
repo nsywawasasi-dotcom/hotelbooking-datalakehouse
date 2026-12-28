@@ -1,0 +1,28 @@
+SELECT 
+    hotel,
+    is_canceled,
+    lead_time,
+    arrival_date_year,
+    arrival_date_month,
+    arrival_date_day_of_month,
+    stays_in_weekend_nights,
+    stays_in_week_nights,
+    adults,
+    COALESCE(CAST(CAST(NULLIF(NULLIF(children, ''), 'NA') AS DOUBLE) AS INT), 0) AS children,
+    babies,
+    meal,
+    COALESCE(NULLIF(NULLIF(country, ''), 'NA'), 'Unknown') AS country,
+    market_segment,
+    distribution_channel,
+    is_repeated_guest,
+    reserved_room_type,
+    assigned_room_type,
+    deposit_type,
+    customer_type,
+    CAST(adr AS DOUBLE) AS adr,
+    required_car_parking_spaces,
+    total_of_special_requests,
+    reservation_status,
+    reservation_status_date
+FROM "hotelbooking-datalake"."hotelbooking-datalake"."raw"."hotel_booking.csv"
+WHERE CAST(adr AS DOUBLE) >= 0
